@@ -37,5 +37,26 @@ Next we can run the Rscript provided by MACS to view the cross-correlation plot 
 ```
 ## after exiting the bash shell
 module load R
-Rscript 
+Rscript macs_out_model.r 
 ```
+The resulting pdf file can be examined to evaluate the cross-correlation plot, which should look something like this:
+
+![](https://github.com/shaneoconnell1996/chipseq_2021_MA5112/blob/main/cross_correlation.png)
+
+This shows us there appears to be one slightly large phantom peak, but otherwise a good enrichment of signal. 
+
+## Visualization with IGV
+
+We can use the interactive genome visualization suite provided by the Broad to examine the peak buildup ourselves - firstly, we need to create indices with samtools **after shelling back into the singularity container**. 
+
+```
+samtools index Oct4.processed.bam 
+samtools index gfp.processed.bam
+```
+
+You can then move both bam files and bai files off the cluster and load them onto IGV. Here is an example of the output below:
+
+![](https://github.com/shaneoconnell1996/chipseq_2021_MA5112/blob/main/example_igv.png)
+
+
+If you are doing this yourself, bear in mind you need to zoom very far in to see anything. 
